@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>🌿 Calculadora de Emissão de CO₂</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container">
+      <h1 class="site-title">🌿 Calculadora de Emissão de CO₂</h1>
+      <p class="site-subtitle">Estime a emissão com base na distância e no tipo de transporte (sem radio buttons).</p>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container" role="main">
+    <section class="grid" aria-label="Calculadora">
+      <article class="card" aria-label="Formulário">
+        <header class="card__header">
+          <h2>Dados</h2>
+          <p class="muted">Preencha os campos e clique em <strong>Calcular</strong>.</p>
+        </header>
+
+        <form id="calcForm" class="form" novalidate>
+          <div class="field">
+            <label for="distanceKm">Distância (km)</label>
+            <input id="distanceKm" name="distanceKm" type="number" inputmode="decimal" min="0" step="0.1" placeholder="Ex.: 12.5" required />
+            <p class="hint">Informe a distância percorrida.</p>
+          </div>
+
+          <div class="field">
+            <label for="transport">Transporte</label>
+            <select id="transport" name="transport" required>
+              <option value="" selected disabled>Selecione…</option>
+              <option value="car_gas" data-factor="192">Carro (gasolina) — 192 g CO₂/km (por pessoa)</option>
+              <option value="car_diesel" data-factor="171">Carro (diesel) — 171 g CO₂/km (por pessoa)</option>
+              <option value="bus_city" data-factor="105">Ônibus (urbano) — 105 g CO₂/km (por pessoa)</option>
+              <option value="moto" data-factor="103">Moto — 103 g CO₂/km (por pessoa)</option>
+              <option value="plane_short" data-factor="255">Avião (curta distância) — 255 g CO₂/km (por pessoa)</option>
+              <option value="train" data-factor="41">Trem/Metro — 41 g CO₂/km (por pessoa)</option>
+            </select>
+            <p class="hint">Fatores aproximados; use para estimativas rápidas.</p>
+          </div>
+
+          <div class="field">
+            <label for="passengers">Pessoas (para total do grupo)</label>
+            <input id="passengers" name="passengers" type="number" inputmode="numeric" min="1" step="1" value="1" required />
+            <p class="hint">Usado para calcular o total do grupo e por pessoa.</p>
+          </div>
+
+          <div class="actions">
+            <button id="btnCalc" class="btn" type="submit">
+              Calcular
+            </button>
+            <button class="btn btn--ghost" type="button" id="btnReset">Limpar</button>
+          </div>
+
+          <div id="status" class="status" aria-live="polite"></div>
+        </form>
+      </article>
+
+      <article class="card" aria-label="Resultado">
+        <header class="card__header">
+          <h2>Resultado</h2>
+          <p class="muted">O cálculo aparece aqui.</p>
+        </header>
+
+        <div class="result" aria-describedby="resultHelp">
+          <div class="result__top">
+            <div class="spinner" id="spinner" aria-hidden="true"></div>
+            <div>
+              <p class="result__label">Emissão total estimada</p>
+              <output id="totalKg" class="result__value">—</output>
+              <p class="muted" id="resultHelp">Em kg de CO₂ para o grupo.</p>
+            </div>
+          </div>
+
+          <dl class="result__details">
+            <div class="kv">
+              <dt>Por pessoa</dt>
+              <dd><output id="perPersonKg">—</output></dd>
+            </div>
+            <div class="kv">
+              <dt>Fator usado</dt>
+              <dd><output id="factorUsed">—</output></dd>
+            </div>
+          </dl>
+
+          <div id="errorBox" class="alert alert--danger" hidden>
+            <strong>Ops:</strong> <span id="errorText"></span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="card card--note" aria-label="Notas">
+      <h2>Notas</h2>
+      <ul class="list">
+        <li>Valores de referência (g CO₂/km por pessoa) podem variar por ocupação, combustível, rota e eficiência.</li>
+        <li>Se você quiser, posso adaptar para calcular por <em>consumo de combustível (L)</em> ou por <em>kWh</em>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>Juan Victor Project</small>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
